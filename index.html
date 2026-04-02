@@ -1,131 +1,641 @@
-<!DOCTYPE html>
-<html lang="ro">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GHITA Pizza</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;scroll-behavior:smooth}
-body{background:#0f172a;color:white}
+========== - ==========
 
-/* NAV */
-nav{position:fixed;width:100%;top:0;background:#020617;padding:20px 40px;display:flex;justify-content:space-between;z-index:1000}
-nav a{color:white;margin-left:20px;text-decoration:none}
+import Navbar from "@/components/Navbar";
+import HeroSection from "@/components/HeroSection";
+import MenuSection from "@/components/MenuSection";
+import AboutSection from "@/components/AboutSection";
+import ContactSection from "@/components/ContactSection";
+import Footer from "@/components/Footer";
 
-/* HERO */
-.hero{height:100vh;background:url('https://images.unsplash.com/photo-1513104890138-7c749659a591') center/cover fixed;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-.hero h1{font-size:60px}
-.hero button{margin-top:20px;padding:15px 30px;border:none;background:#22c55e;color:black;border-radius:10px;cursor:pointer}
+const Index = () => {
+  return (
+    <div className="min-h-screen">
+      <Navbar />
+      <HeroSection />
+      <MenuSection />
+      <AboutSection />
+      <ContactSection />
+      <Footer />
+    </div>
+  );
+};
 
-/* SECTIONS */
-section{padding:100px 20px}
-.container{max-width:1200px;margin:auto}
+export default Index;
+import { useState } from "react";
+import { Menu, X, Phone } from "lucide-react";
 
-/* MENU */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.card{background:#1e293b;padding:20px;border-radius:12px;transition:.3s}
-.card:hover{transform:scale(1.05)}
-.card img{width:100%;border-radius:10px}
+const Navbar = () => {
+  const [isOpen, setIsOpen] = useState(false);
 
-/* ABOUT */
-.about{display:flex;flex-wrap:wrap;gap:30px}
-.about img{width:100%;max-width:500px;border-radius:12px}
+  const links = [
+    { label: "Acasă", href: "#acasa" },
+    { label: "Meniu", href: "#meniu" },
+    { label: "Despre Noi", href: "#despre" },
+    { label: "Contact", href: "#contact" },
+  ];
 
-/* CONTACT */
-input,textarea{width:100%;padding:10px;margin:10px 0;border:none;border-radius:6px}
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-foreground/95 backdrop-blur-md">
+      <div className="container mx-auto flex items-center justify-between py-4 px-4">
+        <a href="#acasa" className="font-heading text-2xl font-bold text-primary-foreground">
+          🍕 Ghita <span className="text-primary">Pizza</span>
+        </a>
 
-/* FOOTER */
-footer{text-align:center;padding:40px;background:#020617;margin-top:40px}
-</style>
-</head>
+        {/* Desktop */}
+        <div className="hidden md:flex items-center gap-8">
+          {links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className="text-sm font-medium text-primary-foreground/80 hover:text-primary transition-colors"
+            >
+              {l.label}
+            </a>
+          ))}
+          <a
+            href="tel:+40712345678"
+            className="flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 transition-opacity"
+          >
+            <Phone className="h-4 w-4" /> Comandă Acum
+          </a>
+        </div>
 
-<body>
+        {/* Mobile toggle */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="md:hidden text-primary-foreground"
+          aria-label="Toggle menu"
+        >
+          {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </div>
 
-<!-- NAV -->
-<nav>
-<h2>🍕 GHITA Pizza</h2>
-<div>
-<a href="#acasa">Acasă</a>
-<a href="#meniu">Meniu</a>
-<a href="#despre">Despre</a>
-<a href="#contact">Contact</a>
-</div>
-</nav>
+      {/* Mobile menu */}
+      {isOpen && (
+        <div className="md:hidden bg-foreground/95 backdrop-blur-md border-t border-primary-foreground/10 pb-6">
+          {links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              onClick={() => setIsOpen(false)}
+              className="block px-6 py-3 text-primary-foreground/80 hover:text-primary transition-colors"
+            >
+              {l.label}
+            </a>
+          ))}
+          <div className="px-6 pt-2">
+            <a
+              href="tel:+40712345678"
+              className="flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
+            >
+              <Phone className="h-4 w-4" /> Comandă Acum
+            </a>
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+};
 
-<!-- HERO -->
-<section id="acasa" class="hero">
-<h1>GHITA Pizza</h1>
-<p>Pizza artizanală premium</p>
-<button onclick="scrollToMenu()">Vezi meniul</button>
-</section>
+export default Navbar;
+import heroPizza from "@/assets/hero-pizza.jpg";
 
-<!-- MENU -->
-<section id="meniu">
-<div class="container">
-<h2>Meniu</h2>
-<div class="grid" id="menu"></div>
-</div>
-</section>
+const HeroSection = () => {
+  return (
+    <section id="acasa" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <img
+        src={heroPizza}
+        alt="Pizza artizanală delicioasă"
+        width={1920}
+        height={1080}
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      <div className="absolute inset-0 hero-overlay" />
 
-<!-- ABOUT -->
-<section id="despre">
-<div class="container about">
-<img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5">
-<div>
-<h2>Despre noi</h2>
-<p>Pizza autentică, ingrediente fresh, livrare rapidă.</p>
-</div>
-</div>
-</section>
+      <div className="relative z-10 container mx-auto px-4 text-center">
+        <p className="text-secondary font-medium text-lg mb-4 animate-fade-in-up">
+          🍕 Bine ai venit la
+        </p>
+        <h1 className="font-heading text-5xl md:text-7xl lg:text-8xl font-extrabold text-primary-foreground mb-6 animate-fade-in-up" style={{ animationDelay: "0.15s" }}>
+          Ghita Pizza
+        </h1>
+        <p className="text-primary-foreground/80 text-lg md:text-xl max-w-2xl mx-auto mb-10 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
+          Pizza artizanală, preparată cu dragoste din ingrediente proaspete și autentice. 
+          Gustul Italiei, la tine acasă.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up" style={{ animationDelay: "0.45s" }}>
+          <a
+            href="#meniu"
+            className="rounded-full bg-primary px-8 py-4 text-lg font-semibold text-primary-foreground hover:opacity-90 transition-opacity"
+          >
+            Vezi Meniul
+          </a>
+          <a
+            href="tel:+40712345678"
+            className="rounded-full border-2 border-primary-foreground/30 px-8 py-4 text-lg font-semibold text-primary-foreground hover:bg-primary-foreground/10 transition-colors"
+          >
+            Comandă: 0712 345 678
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
 
-<!-- CONTACT -->
-<section id="contact">
-<div class="container">
-<h2>Contact</h2>
-<input placeholder="Nume">
-<input placeholder="Telefon">
-<textarea placeholder="Mesaj"></textarea>
-<button onclick="alert('Trimis!')">Trimite</button>
-</div>
-</section>
+export default HeroSection;
+import pizzaMargherita from "@/assets/pizza-margherita.jpg";
+import pizzaPepperoni from "@/assets/pizza-pepperoni.jpg";
+import pizzaQuattro from "@/assets/pizza-quattro.jpg";
+import pizzaCapricciosa from "@/assets/pizza-capricciosa.jpg";
 
-<footer>
-<p>© 2026 GHITA Pizza</p>
-</footer>
-
-<script>
-const pizzas=[
-["Margherita",25,"https://images.unsplash.com/photo-1604068549290-dea0e4a305ca"],
-["Pepperoni",30,"https://images.unsplash.com/photo-1594007654729-407eedc4be65"],
-["Quattro",35,"https://images.unsplash.com/photo-1548365328-9f547fb0953c"],
-["Capriciosa",32,"https://images.unsplash.com/photo-1590947132387-155cc02f3212"]
+const pizzas = [
+  {
+    name: "Margherita",
+    description: "Sos de roșii, mozzarella proaspătă, busuioc, ulei de măsline",
+    price: "25 Lei",
+    image: pizzaMargherita,
+  },
+  {
+    name: "Pepperoni",
+    description: "Sos de roșii, mozzarella, pepperoni picant, oregano",
+    price: "32 Lei",
+    image: pizzaPepperoni,
+  },
+  {
+    name: "Quattro Formaggi",
+    description: "Mozzarella, gorgonzola, parmezan, ricotta, nuci",
+    price: "35 Lei",
+    image: pizzaQuattro,
+  },
+  {
+    name: "Capricciosa",
+    description: "Sos de roșii, mozzarella, șuncă, ciuperci, anghinare, măsline",
+    price: "34 Lei",
+    image: pizzaCapricciosa,
+  },
 ];
 
-const menu=document.getElementById("menu");
+const MenuSection = () => {
+  return (
+    <section id="meniu" className="py-24 bg-background">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-16">
+          <p className="text-primary font-semibold text-sm uppercase tracking-widest mb-2">Meniul Nostru</p>
+          <h2 className="font-heading text-4xl md:text-5xl font-bold text-foreground">
+            Pizza Artizanală
+          </h2>
+          <p className="text-muted-foreground mt-4 max-w-lg mx-auto">
+            Fiecare pizza este pregătită manual, cu ingrediente proaspete selectate cu grijă.
+          </p>
+        </div>
 
-pizzas.forEach(p=>{
-let div=document.createElement("div");
-div.className="card";
-div.innerHTML=`
-<img src="${p[2]}">
-<h3>${p[0]}</h3>
-<p>${p[1]} RON</p>
-<button onclick="add('${p[0]}')">Adaugă</button>
-`;
-menu.appendChild(div);
-});
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {pizzas.map((pizza) => (
+            <div
+              key={pizza.name}
+              className="group rounded-2xl bg-card overflow-hidden card-shadow hover:card-shadow-hover transition-all duration-300 hover:-translate-y-1"
+            >
+              <div className="aspect-square overflow-hidden">
+                <img
+                  src={pizza.image}
+                  alt={pizza.name}
+                  loading="lazy"
+                  width={640}
+                  height={640}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="p-5">
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="font-heading text-xl font-bold text-foreground">{pizza.name}</h3>
+                  <span className="text-primary font-bold text-lg">{pizza.price}</span>
+                </div>
+                <p className="text-muted-foreground text-sm leading-relaxed">{pizza.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
 
-function scrollToMenu(){
-document.getElementById("meniu").scrollIntoView();
+export default MenuSection;
+import interiorImg from "@/assets/restaurant-interior.jpg";
+import { Clock, MapPin, Flame } from "lucide-react";
+
+const features = [
+  { icon: Flame, title: "Cuptor pe Lemne", text: "Pizza coaptă tradițional la temperaturi înalte" },
+  { icon: Clock, title: "Livrare Rapidă", text: "Livrăm în maximum 45 de minute" },
+  { icon: MapPin, title: "Ingrediente Locale", text: "Produse proaspete de la producători locali" },
+];
+
+const AboutSection = () => {
+  return (
+    <section id="despre" className="py-24 bg-card">
+      <div className="container mx-auto px-4">
+        <div className="grid md:grid-cols-2 gap-16 items-center">
+          <div className="rounded-2xl overflow-hidden card-shadow">
+            <img
+              src={interiorImg}
+              alt="Interiorul restaurantului Ghita Pizza"
+              loading="lazy"
+              width={800}
+              height={600}
+              className="w-full h-full object-cover"
+            />
+          </div>
+
+          <div>
+            <p className="text-primary font-semibold text-sm uppercase tracking-widest mb-2">Despre Noi</p>
+            <h2 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-6">
+              Povestea Noastră
+            </h2>
+            <p className="text-muted-foreground leading-relaxed mb-8">
+              Din 2010, Ghita Pizza aduce gustul autentic italian în inima orașului. 
+              Folosim doar ingrediente de cea mai bună calitate, aluat dospit 72 de ore 
+              și un cuptor tradițional pe lemne pentru a crea pizza perfectă.
+            </p>
+
+            <div className="space-y-6">
+              {features.map((f) => (
+                <div key={f.title} className="flex items-start gap-4">
+                  <div className="rounded-xl bg-primary/10 p-3 shrink-0">
+                    <f.icon className="h-6 w-6 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-foreground">{f.title}</h3>
+                    <p className="text-muted-foreground text-sm">{f.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default AboutSection;
+import { Phone, MapPin, Clock, Mail } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
+
+const ContactSection = () => {
+  const [formData, setFormData] = useState({ name: "", phone: "", message: "" });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast.success("Mesajul a fost trimis cu succes! Vă vom contacta în curând.");
+    setFormData({ name: "", phone: "", message: "" });
+  };
+
+  return (
+    <section id="contact" className="py-24 bg-background">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-16">
+          <p className="text-primary font-semibold text-sm uppercase tracking-widest mb-2">Contact</p>
+          <h2 className="font-heading text-4xl md:text-5xl font-bold text-foreground">
+            Vino la Noi
+          </h2>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+          {/* Info */}
+          <div className="space-y-8">
+            {[
+              { icon: MapPin, title: "Adresă", text: "Strada Exemplu nr. 42, București" },
+              { icon: Phone, title: "Telefon", text: "0712 345 678" },
+              { icon: Mail, title: "Email", text: "contact@ghitapizza.ro" },
+              { icon: Clock, title: "Program", text: "Luni - Duminică: 11:00 - 23:00" },
+            ].map((item) => (
+              <div key={item.title} className="flex items-start gap-4">
+                <div className="rounded-xl bg-primary/10 p-3 shrink-0">
+                  <item.icon className="h-5 w-5 text-primary" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-foreground">{item.title}</h3>
+                  <p className="text-muted-foreground text-sm">{item.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label htmlFor="name" className="block text-sm font-medium text-foreground mb-1.5">Nume</label>
+              <input
+                id="name"
+                type="text"
+                required
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                className="w-full rounded-lg border border-border bg-card px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+                placeholder="Numele tău"
+              />
+            </div>
+            <div>
+              <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-1.5">Telefon</label>
+              <input
+                id="phone"
+                type="tel"
+                required
+                value={formData.phone}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                className="w-full rounded-lg border border-border bg-card px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
+                placeholder="07XX XXX XXX"
+              />
+            </div>
+            <div>
+              <label htmlFor="message" className="block text-sm font-medium text-foreground mb-1.5">Mesaj</label>
+              <textarea
+                id="message"
+                rows={4}
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                className="w-full rounded-lg border border-border bg-card px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none"
+                placeholder="Scrie-ne un mesaj..."
+              />
+            </div>
+            <button
+              type="submit"
+              className="w-full rounded-full bg-primary px-6 py-3.5 text-primary-foreground font-semibold hover:opacity-90 transition-opacity"
+            >
+              Trimite Mesajul
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ContactSection;
+const Footer = () => {
+  return (
+    <footer className="bg-foreground py-12">
+      <div className="container mx-auto px-4">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="font-heading text-2xl font-bold text-primary-foreground">
+            🍕 Ghita <span className="text-primary">Pizza</span>
+          </div>
+          <div className="flex gap-8">
+            {["Acasă", "Meniu", "Despre Noi", "Contact"].map((label) => (
+              <a
+                key={label}
+                href={`#${label === "Acasă" ? "acasa" : label === "Meniu" ? "meniu" : label === "Despre Noi" ? "despre" : "contact"}`}
+                className="text-sm text-primary-foreground/60 hover:text-primary transition-colors"
+              >
+                {label}
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="border-t border-primary-foreground/10 mt-8 pt-8 text-center">
+          <p className="text-primary-foreground/40 text-sm">
+            © {new Date().getFullYear()} Ghita Pizza. Toate drepturile rezervate.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 25% 97%;
+    --foreground: 20 20% 15%;
+
+    --card: 30 20% 95%;
+    --card-foreground: 20 20% 15%;
+
+    --popover: 30 25% 97%;
+    --popover-foreground: 20 20% 15%;
+
+    --primary: 8 75% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 35 60% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 30 15% 90%;
+    --muted-foreground: 20 10% 45%;
+
+    --accent: 120 35% 35%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 15% 85%;
+    --input: 30 15% 85%;
+    --ring: 8 75% 45%;
+
+    --radius: 0.75rem;
+
+    --hero-overlay: linear-gradient(135deg, hsla(8, 75%, 20%, 0.85), hsla(20, 50%, 15%, 0.7));
+    --warm-gradient: linear-gradient(135deg, hsl(8, 75%, 45%), hsl(35, 60%, 50%));
+    --card-shadow: 0 8px 32px -8px hsla(20, 20%, 15%, 0.12);
+    --card-shadow-hover: 0 16px 48px -12px hsla(20, 20%, 15%, 0.2);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
 }
 
-function add(name){
-alert(name+" adăugată în coș");
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
 }
-</script>
 
-</body>
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--warm-gradient);
+  }
+  .hero-overlay {
+    background: var(--hero-overlay);
+  }
+  .card-shadow {
+    box-shadow: var(--card-shadow);
+  }
+  .card-shadow-hover {
+    box-shadow: var(--card-shadow-hover);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+import type { Config } from "tailwindcss";
+
+export default {
+  darkMode: ["class"],
+  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  prefix: "",
+  theme: {
+    container: {
+      center: true,
+      padding: "2rem",
+      screens: {
+        "2xl": "1400px",
+      },
+    },
+    extend: {
+      fontFamily: {
+        heading: ['"Playfair Display"', 'serif'],
+        body: ['Inter', 'sans-serif'],
+      },
+      colors: {
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        primary: {
+          DEFAULT: "hsl(var(--primary))",
+          foreground: "hsl(var(--primary-foreground))",
+        },
+        secondary: {
+          DEFAULT: "hsl(var(--secondary))",
+          foreground: "hsl(var(--secondary-foreground))",
+        },
+        destructive: {
+          DEFAULT: "hsl(var(--destructive))",
+          foreground: "hsl(var(--destructive-foreground))",
+        },
+        muted: {
+          DEFAULT: "hsl(var(--muted))",
+          foreground: "hsl(var(--muted-foreground))",
+        },
+        accent: {
+          DEFAULT: "hsl(var(--accent))",
+          foreground: "hsl(var(--accent-foreground))",
+        },
+        popover: {
+          DEFAULT: "hsl(var(--popover))",
+          foreground: "hsl(var(--popover-foreground))",
+        },
+        card: {
+          DEFAULT: "hsl(var(--card))",
+          foreground: "hsl(var(--card-foreground))",
+        },
+        sidebar: {
+          DEFAULT: "hsl(var(--sidebar-background))",
+          foreground: "hsl(var(--sidebar-foreground))",
+          primary: "hsl(var(--sidebar-primary))",
+          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
+          accent: "hsl(var(--sidebar-accent))",
+          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
+          border: "hsl(var(--sidebar-border))",
+          ring: "hsl(var(--sidebar-ring))",
+        },
+      },
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
+      },
+      keyframes: {
+        "accordion-down": {
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
+        },
+        "accordion-up": {
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        "fade-in-up": {
+          from: { opacity: "0", transform: "translateY(30px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+      },
+      animation: {
+        "accordion-down": "accordion-down 0.2s ease-out",
+        "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-in-up": "fade-in-up 0.6s ease-out forwards",
+      },
+    },
+  },
+  plugins: [require("tailwindcss-animate")],
+} satisfies Config;
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import Index from "./pages/Index.tsx";
+import NotFound from "./pages/NotFound.tsx";
+
+const queryClient = new QueryClient();
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </TooltipProvider>
+  </QueryClientProvider>
+);
+
+export default App;
+import { createRoot } from "react-dom/client";
+import App from "./App.tsx";
+import "./index.css";
+
+createRoot(document.getElementById("root")!).render(<App />);
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ghita Pizza - Pizza Artizanală cu Ingrediente Proaspete</title>
+    <meta name="description" content="Ghita Pizza - Pizza artizanală preparată cu dragoste din ingrediente proaspete. Comandă acum!" />
+    <meta name="author" content="Ghita Pizza" />
+
+    <meta property="og:title" content="Ghita Pizza - Pizza Artizanală" />
+    <meta property="og:description" content="Pizza artizanală preparată cu dragoste din ingrediente proaspete." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Lovable" />
+    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
